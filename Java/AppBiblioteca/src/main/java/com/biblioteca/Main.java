@@ -13,6 +13,19 @@ public class Main extends Application {
 	public void start(Stage stage) {
 	    try {
 	        FirebaseService.init();
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	        javafx.scene.control.Alert alerta = new javafx.scene.control.Alert(
+	                javafx.scene.control.Alert.AlertType.ERROR,
+	                e.getMessage() + "\n\nCopia ahí tu archivo serviceAccountKey.json y vuelve a abrir la aplicación.");
+	        alerta.setTitle("Biblioteca");
+	        alerta.setHeaderText("No se pudo conectar con Firebase");
+	        alerta.showAndWait();
+	        javafx.application.Platform.exit();
+	        return;
+	    }
+
+	    try {
 
 	        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/libros.fxml"));
 	        Parent root = fxmlLoader.load();

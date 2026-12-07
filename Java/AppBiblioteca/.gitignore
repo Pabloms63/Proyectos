@@ -1,0 +1,23 @@
+# Compilación y ejecutables
+target/
+bin/
+dist/
+*.exe
+*.jar
+crear-exe.bat
+*.ico
+
+# Claves de Firebase
+serviceAccountKey.json
+*firebase-adminsdk*.json
+google-services.json
+*.json.key
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# Sistema
+.DS_Store
+Thumbs.db
