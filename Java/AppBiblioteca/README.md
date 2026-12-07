@@ -105,3 +105,11 @@ mvn javafx:run
 ```
 
 Si la app no encuentra la clave, muestra un aviso con la ruta exacta donde debe estar.
+
+
+
+
+## Proximas actualizaciones:
+- Versión Android.
+- Mejoras estéticas.
+
