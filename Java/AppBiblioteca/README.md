@@ -1,4 +1,5 @@
 # Biblioteca personal
+*Proyecto creado por Pablo Marcos Sánchez.*
 
 App de escritorio (JavaFX + Firebase Realtime Database) para gestionar mis libros.
 
