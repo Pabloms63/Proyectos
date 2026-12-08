@@ -1,0 +1,21 @@
+# Android Studio / Gradle
+.gradle/
+.idea/
+build/
+app/build/
+local.properties
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# Firebase (nunca subir)
+google-services.json
+serviceAccountKey.json
+*firebase-adminsdk*.json
+
+# Sistema
+.DS_Store
+Thumbs.db

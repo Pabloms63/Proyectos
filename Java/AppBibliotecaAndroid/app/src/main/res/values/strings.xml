@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Biblioteca</string>
+    <string name="buscar">Buscar por título o autor</string>
+    <string name="titulo">Título</string>
+    <string name="autor">Autor</string>
+    <string name="genero">Género</string>
+    <string name="estado">Estado</string>
+    <string name="email">Correo</string>
+    <string name="password">Contraseña</string>
+    <string name="entrar">Entrar</string>
+    <string name="cerrar_sesion">Cerrar sesión</string>
+    <string name="anadir_libro">Añadir libro</string>
+    <string name="modificar_libro">Modificar libro</string>
+    <string name="guardar">Guardar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="borrar">Borrar</string>
+    <string name="cargando">⏳ Conectando con Firebase…</string>
+    <string name="sin_libros">No hay libros</string>
+</resources>

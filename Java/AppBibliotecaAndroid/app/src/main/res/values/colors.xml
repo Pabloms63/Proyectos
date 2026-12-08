@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primario">#455A64</color>
+    <color name="en_posesion">#2E7D32</color>
+    <color name="pendiente">#EF6C00</color>
+</resources>
