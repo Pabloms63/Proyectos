@@ -4,8 +4,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
@@ -67,6 +65,8 @@ public class MainActivity extends AppCompatActivity {
         lista.addItemDecoration(new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
         adaptador = new LibroAdapter(this::abrirFormulario);
         lista.setAdapter(adaptador);
+
+        findViewById(R.id.btnCerrarSesion).setOnClickListener(v -> confirmarCerrarSesion());
 
         FloatingActionButton btnAgregar = findViewById(R.id.btnAgregar);
         btnAgregar.setOnClickListener(v -> abrirFormulario(null));
@@ -221,23 +221,19 @@ public class MainActivity extends AppCompatActivity {
                 .show();
     }
 
-    // ---------- Menú: cerrar sesión ----------
+    // ---------- Cerrar sesión ----------
 
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.menu_main, menu);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == R.id.accion_cerrar_sesion) {
-            FirebaseAuth.getInstance().signOut();
-            startActivity(new Intent(this, LoginActivity.class));
-            finish();
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
+    private void confirmarCerrarSesion() {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.cerrar_sesion)
+                .setMessage("¿Quieres cerrar la sesión?")
+                .setPositiveButton("Sí", (d, w) -> {
+                    FirebaseAuth.getInstance().signOut();
+                    startActivity(new Intent(this, LoginActivity.class));
+                    finish();
+                })
+                .setNegativeButton("No", null)
+                .show();
     }
 
     @Override

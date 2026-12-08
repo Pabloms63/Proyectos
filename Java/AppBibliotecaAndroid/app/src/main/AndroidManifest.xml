@@ -24,6 +24,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="false"
+            android:theme="@style/Theme.Biblioteca.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
     </application>
 </manifest>
