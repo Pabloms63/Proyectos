@@ -4,12 +4,26 @@
 
 Versión Android de la [app de escritorio](../AppBiblioteca). Usa la **misma base de datos de Firebase**, así que los cambios hechos en el móvil aparecen en el PC y al revés.
 
+## Capturas
+
+<p align="center">
+  <img src="capturas/login.jpg" alt="Pantalla de inicio de sesión" width="250">
+  &nbsp;
+  <img src="capturas/lista.jpg" alt="Lista de libros con pestañas por género y contadores" width="250">
+  &nbsp;
+  <img src="capturas/anadir-libro.jpg" alt="Formulario para añadir un libro" width="250">
+</p>
+<p align="center">
+  <em>Inicio de sesión · Lista de libros · Añadir libro</em>
+</p>
+
 ## Funcionalidades
 
 - **Lista de libros**: los que están en posesión salen en verde y los pendientes en naranja.
 - **Contadores** de libros en posesión y pendientes.
 - **Pestañas por género** y **buscador** por título o autor.
 - **Añadir** libros con el botón **+**. Para **modificar o borrar** uno, pulsa sobre él.
+- **Cerrar sesión** con el botón ⏻ junto al buscador.
 - **Funciona sin conexión**: los libros se guardan en el móvil y los cambios se sincronizan al volver a tener internet.
 - **Inicio de sesión** con Firebase Authentication.
 
