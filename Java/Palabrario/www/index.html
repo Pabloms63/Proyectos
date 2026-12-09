@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/index-CH66F3Hc.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CsWotPlD.css">
+  <script type="module" crossorigin src="./assets/index-Cw8vHBZT.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DmjY7Wea.css">
 </head>
 <body>
 <header class="top">
@@ -23,6 +23,7 @@
     </div>
     <div class="search" id="searchBox" hidden>
       <input id="q" type="search" placeholder="Buscar palabra, tema…" aria-label="Buscar">
+      <button class="acct xls" id="excelBtn" aria-label="Excel: importar o exportar" title="Excel: importar o exportar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="3" fill="#1f7a45"/><path d="M3 8h18M3 13h18M3 18h18M10 8v14" stroke="#8fd3a8" stroke-width="1.2" fill="none"/><path d="M12.6 9.6l5.2 6.8M17.8 9.6l-5.2 6.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       <button class="acct play" id="playBtn">▶ Jugar</button>
     </div>
   </div>
@@ -68,6 +69,7 @@
       <div class="drop" id="drop"><span class="hint" id="dropHint">Toca para elegir una imagen<br>o arrástrala aquí</span><img id="prev" alt="" hidden></div>
       <input id="file" type="file" accept="image/*" hidden>
       <div class="btns" style="margin-top:8px"><button type="button" class="btn" id="pick">Elegir imagen</button><button type="button" class="btn del" id="clearImg" hidden>Quitar imagen</button></div>
+      <label class="sw" id="imgGameRow" hidden><input type="checkbox" id="fImgGame" checked><span>Usar esta imagen en el juego<small>Desactívalo si la foto no ayuda a adivinar la palabra (verbos, adjetivos, ideas…). Se seguirá viendo en la ficha.</small></span></label>
     </div>
     <p class="err" id="formErr"></p>
     <div class="btns"><button type="button" class="btn" id="cancel">Cancelar</button><button class="btn pri" id="save">Guardar</button></div>
@@ -75,6 +77,8 @@
 </dialog>
 
 <dialog id="view" class="view"><div id="viewBody"></div></dialog>
+<dialog id="imp"><div class="dlg" id="impBody"></div></dialog>
+<input id="impFile" type="file" accept=".xlsx,.csv,.xls,.ods,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,application/octet-stream" hidden>
 <div class="toast" id="toast" hidden><span id="toastMsg"></span><button id="toastUndo">Deshacer</button></div>
 
 </body>

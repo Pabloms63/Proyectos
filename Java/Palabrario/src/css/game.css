@@ -41,3 +41,4 @@
 #game .gmiss b{font-family:Literata,Georgia,serif}
 @media(max-width:380px){#game .gopt{min-height:72px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){#game .gbar i{transition:none!important}}
+

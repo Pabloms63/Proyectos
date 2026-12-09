@@ -81,5 +81,22 @@ textarea{resize:vertical;min-height:84px}
 .tagin .tag button{border:0;background:none;width:28px;height:28px;border-radius:50%;color:var(--muted);font-size:18px;line-height:1}
 .sugg{display:flex;flex-wrap:wrap;gap:6px}
 .sugg button{border:1px dashed var(--line);background:none;border-radius:999px;min-height:32px;padding:0 10px;font-size:14px;color:var(--muted)}
+.sw{display:flex;gap:12px;align-items:flex-start;margin-top:10px;font-weight:600;cursor:pointer}
+.sw input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--navy)}
+.sw small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
+.impstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.impstats div{background:var(--soft);border-radius:12px;padding:10px;text-align:center;font-size:13px;color:var(--muted)}
+.impstats b{display:block;font-size:24px;color:var(--ink)}
+#impBody details{border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+#impBody summary{font-weight:600;cursor:pointer;min-height:32px;display:flex;align-items:center}
+#impBody ul{margin:6px 0 0;padding-left:18px;max-height:30dvh;overflow:auto;font-size:14px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+
+.acct.xls{width:44px;padding:0;display:grid;place-items:center;background:#fff;border-color:#fff}
+.xlsmenu{display:grid;gap:10px}
+.xlsmenu button{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);font:inherit;color:inherit;min-height:64px}
+.xlsmenu button b{display:block;font-size:16px}
+.xlsmenu button small{color:var(--muted)}
+.xlsmenu .ic{font-size:24px;width:32px;flex:none;text-align:center}
+.ver{margin:8px 0 0;text-align:center;font-size:12px;color:var(--muted)}

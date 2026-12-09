@@ -57,7 +57,8 @@ export function openGame(ctx) {
       : pick.kind === 'topic' ? all.filter(w => topicsOf(w).some(t => norm(t) === pick.key)) : all;
     const chosen = sample(inPick, Math.min(ROUND, inPick.length));
     root.innerHTML = `<div class="gwrap" style="justify-content:center;text-align:center"><h2>Preparando…</h2></div>`;
-    const imgs = await Promise.all(chosen.map(w => (w.hasImage || w.image) ? ctx.imageOf(w).catch(() => null) : null));
+    // Solo las fotos marcadas para el juego (imgInGame); el resto se pregunta por la definición.
+    const imgs = await Promise.all(chosen.map(w => (w.hasImage || w.image) && w.imgInGame !== false ? ctx.imageOf(w).catch(() => null) : null));
     if (closed) return;
     const qs = chosen.map((w, i) => {
       const types = ['def', 'word']; if (imgs[i]) types.push('img', 'img');

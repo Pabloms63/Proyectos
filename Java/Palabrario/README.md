@@ -21,12 +21,14 @@ App Android para guardar las **palabras nuevas que encuentras leyendo novelas** 
 
 **Cuaderno de palabras**
 - Añadir palabras con definición corta, libro, temas e imagen (cámara, galería o pegada).
+- La imagen es opcional, y cada palabra con foto tiene un interruptor **«Usar esta imagen en el juego»**: para verbos, adjetivos o ideas abstractas la foto se ve en la ficha pero no se pregunta por ella.
 - Fichas con la palabra subrayada; al tocarlas se ven en grande y se pueden editar o borrar (con «Deshacer»).
 - Agrupar por libro o por tema y buscar por palabra, definición, tema o libro.
+- **Importar y exportar Excel** con el icono verde junto a «Jugar»: ver [Excel](#importar-palabras-desde-excel).
 
 **Juego de repaso**
 - Partidas de 10 preguntas de todas las palabras o de un libro o tema.
-- Tres tipos de pregunta según lo que tenga la palabra: por su **imagen**, por su **definición** o al revés (elegir la definición).
+- Tres tipos de pregunta según lo que tenga la palabra: por su **imagen** (solo si está marcada para el juego), por su **definición** o al revés (elegir la definición).
 - 20 segundos por pregunta, más puntos cuanto más rápido y bonus por racha.
 - Guarda aciertos y fallos de cada palabra: **las que más fallas salen más a menudo**.
 
@@ -57,6 +59,7 @@ Palabrario/
 │   ├── js/main.js            Arranque e inicio de sesión
 │   ├── js/words.js           Lista, grupos, formulario y ficha
 │   ├── js/game.js            Juego de repaso
+│   ├── js/import.js          Importar y exportar Excel/CSV
 │   ├── js/stores.js          Guardado: Firebase o modo prueba local
 │   ├── js/images.js          Reducir y cargar imágenes
 │   ├── js/state.js · util.js Estado compartido y utilidades
@@ -66,9 +69,10 @@ Palabrario/
 ├── android/                  Proyecto de Android Studio
 ├── assets/                   Icono y pantalla de inicio originales
 ├── docs/capturas/            Capturas del README
+├── docs/plantilla-palabrario.xlsx  Excel de ejemplo para importar
 ├── firestore.rules           Reglas de seguridad de Firestore
 ├── vite.config.js            Configuración de Vite
-└── capacitor.config.ts       Configuración de Capacitor (id: com.pablo.palabras)
+└── capacitor.config.json     Configuración de Capacitor (id: com.pablo.palabras)
 ```
 
 ## Puesta en marcha
@@ -87,18 +91,39 @@ El APK queda en `android/app/build/outputs/apk/debug/app-debug.apk`.
 
 Para probar en el navegador del ordenador: `npm run dev` y abre la dirección que muestra.
 
+## Importar palabras desde Excel
+
+<img src="docs/capturas/10-importar.png" width="190" align="right" alt="Vista previa de la importación">
+
+Toca el **icono de Excel** (junto a «Jugar») > **Importar desde Excel** y elige un `.xlsx` o `.csv`. Las palabras se guardan en la cuenta con la que has entrado.
+
+- Se lee la **primera hoja**. Solo hacen falta dos columnas: **Palabra** y **Definición**.
+- Opcionales: **Libro** y **Temas** (varios temas separados por comas).
+- Los títulos no tienen que ser exactos: da igual mayúsculas o tildes, y también valen *Palabras*, *Término*, *Significado*, *Novela*, *Tema*, *Categoría*…
+- Si la primera fila **no tiene títulos**, se toma la primera columna con datos como palabra y la siguiente como definición (se saltan columnas vacías u ocultas).
+- Antes de importar se ve un resumen: nuevas, **repetidas** (ya las tienes o salen dos veces en el archivo; no se duplican) y filas con errores (falta la palabra o la definición).
+- Las palabras escritas TODO EN MAYÚSCULAS se guardan como «Abolengo».
+- Las imágenes se añaden después desde la app.
+- El formato antiguo `.xls` no se lee: en Excel, *Guardar como > Libro de Excel (.xlsx)*.
+
+Ejemplo: [`docs/plantilla-palabrario.xlsx`](docs/plantilla-palabrario.xlsx).
+
+**Exportar:** icono de Excel > **Exportar a Excel**. Crea `palabrario-AAAA-MM-DD.xlsx` con Palabra, Definición, Libro, Temas, Aciertos, Fallos y fecha. En el móvil se abre el menú Compartir de Android (Drive, Gmail, WhatsApp, Archivos…). El archivo exportado se puede volver a importar (por ejemplo, en otra cuenta) sin tocarlo.
+
+<br clear="right">
+
 ## Datos en Firestore
 
 ```
 users/{uid}/words/{id}    word, definition, source, topics[], hasImage, imgV,
-                          stats {ok, ko, last}, deleted, createdAt, updatedAt, syncAt
+                          imgInGame, stats {ok, ko, last}, deleted, createdAt, updatedAt, syncAt
 users/{uid}/images/{id}   data (JPEG de 480 px en base64), v
 ```
 
 - Las imágenes van aparte para que la lista pese poco; se descargan al verlas.
 - Borrar marca la palabra como `deleted` (permite deshacer y avisa a otros dispositivos).
 - `syncAt` (hora del servidor) permite traer solo lo que cambió desde la última vez.
-- `stats` guarda aciertos y fallos del juego.
+- `stats` guarda aciertos y fallos del juego; `imgInGame: false` hace que la foto no se use en el juego.
 
 ## Configurar Firebase (proyecto nuevo)
 
@@ -111,5 +136,4 @@ Las claves de `firebase-config.js` no son secretas: lo que protege los datos son
 
 ## Próximos pasos
 
-- Campos opcionales: tipo de palabra, emoji, frase de ejemplo, sinónimos y antónimos (y preguntas con ellos).
-- Pregunta de «frase con hueco».
+- Campo opcional de tipo de palabra (sustantivo, adjetivo, verbo…).

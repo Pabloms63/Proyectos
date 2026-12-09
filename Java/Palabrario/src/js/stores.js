@@ -2,7 +2,7 @@ import { newId, toast } from './util.js';
 import { imgMem } from './images.js';
 
 /* ---------- Almacenes: Firebase (real) o local (modo prueba) ----------
-   Todas las tiendas: subscribe(cb), add(w, img), update(id, w, img), remove(w), restore(w, img), getImage(w).
+   Todas las tiendas: subscribe(cb), add(w, img), addMany(lista), update(id, w, img), remove(w), restore(w, img), getImage(w).
    img: undefined = sin cambios, null = quitar, texto = nueva imagen (data URL). */
 export const byCreated = (a, b) => (b.createdAt || 0) - (a.createdAt || 0);
 export function localStore() {
@@ -14,6 +14,7 @@ export function localStore() {
     subscribe(f) { cb = f; save(); return () => {}; },
     add(w, img) { mem.push(withImg({ ...w, id: newId() }, img || null)); save(); },
     update(id, w, img) { mem = mem.map(x => x.id === id ? withImg({ ...x, ...w }, img) : x); save(); },
+    addMany(list) { list.forEach(w => mem.push({ ...w, id: newId() })); save(); },
     remove(w) { mem = mem.filter(x => x.id !== w.id); save(); },
     restore(w, img) { mem.push(withImg(w, img || null)); save(); },
     async getImage(w) { return w.image || null; }
@@ -83,6 +84,18 @@ export function userStore(fb, uid) {
     subscribe(f) { cb = f; start(); return () => { stopped = true; unsub && unsub(); }; },
     add(w, img) { write(F.doc(col).id, { ...w, deleted: false, hasImage: false, imgV: 0 }, img || undefined); },
     update(id, w, img) { write(id, w, img); },
+    addMany(list) { // importación: en lotes de 400 escrituras (Firestore admite 500 por lote)
+      for (let i = 0; i < list.length; i += 400) {
+        const b = F.writeBatch(db);
+        list.slice(i, i + 400).forEach(w => {
+          const ref = F.doc(col), data = { ...w, deleted: false, hasImage: false, imgV: 0 };
+          map.set(ref.id, { ...data, id: ref.id, syncAt: null });
+          b.set(ref, { ...data, syncAt: F.serverTimestamp() });
+        });
+        b.commit().catch(fail);
+      }
+      emit();
+    },
     remove(w) { write(w.id, { deleted: true, updatedAt: Date.now() }, w.hasImage ? null : undefined); },
     restore(w, img) { const { id, syncAt, ...rest } = w; write(id, { ...rest, deleted: false }, img || undefined); },
     async getImage(w) {

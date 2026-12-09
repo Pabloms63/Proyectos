@@ -27,8 +27,15 @@ if (!cfg) {
     A.onAuthStateChanged(auth, u => {
       if (unsub) { unsub(); unsub = null; }
       if (u) { const s = userStore(fb, u.uid); const sub = s.subscribe.bind(s); s.subscribe = cb => { unsub = sub(cb); }; imgMem.clear(); startApp(s, 'Guardado en Firebase · ' + u.email); $('logout').hidden = false; }
-      else { S.words = []; $('app').hidden = true; $('addBtn').hidden = true; $('searchBox').hidden = true; $('login').hidden = false; $('mode').textContent = ''; $('count').textContent = ''; }
+      else { S.words = []; $('app').hidden = true; $('logout').hidden = true; $('addBtn').hidden = true; $('searchBox').hidden = true; $('login').hidden = false; $('mode').textContent = ''; $('count').textContent = ''; }
     });
   }).catch(() => { $('mode').textContent = 'No se pudo cargar Firebase. Revisa la conexión y firebase-config.js.'; });
+  // Versión del APK (versionName y versionCode de android/app/build.gradle)
+import('@capacitor/app').then(async ({ App }) => {
+  try {
+    const { version, build } = await App.getInfo();
+    document.getElementById('appVer').textContent = `Versión ${version} (${build})`;
+  } catch { /* en el navegador no hay APK: no se muestra */ }
+});
 }
 

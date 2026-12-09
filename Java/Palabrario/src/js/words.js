@@ -1,6 +1,7 @@
 import { $, esc, norm, toast } from './util.js';
 import { S } from './state.js';
 import { imageOf, io, shrink } from './images.js';
+import { initImport } from './import.js';
 
 /* ---------- Pintar ---------- */
 const NOBOOK = 'Sin libro', NOTOPIC = 'Sin tema';
@@ -54,11 +55,12 @@ function openForm(w) {
   $('formTitle').textContent = w ? 'Editar palabra' : 'Nueva palabra';
   $('fWord').value = w?.word || ''; $('fDef').value = w?.definition || ''; $('fSrc').value = w?.source || (S.words[0]?.source || '');
   tags = [...topicsOf(w || {})]; $('fTag').value = ''; drawTags();
+  $('fImgGame').checked = w ? w.imgInGame !== false : true;
   $('books').innerHTML = allBooks().map(b => `<option value="${esc(b)}"></option>`).join('');
   $('formErr').textContent = ''; showImg(); checkDup(); countDef();
   $('edit').showModal(); setTimeout(() => $('fWord').focus(), 50);
 }
-function showImg() { $('prev').hidden = !image; $('dropHint').hidden = !!image; $('clearImg').hidden = !image; if (image) $('prev').src = image; else $('prev').removeAttribute('src'); }
+function showImg() { $('imgGameRow').hidden = !image; $('prev').hidden = !image; $('dropHint').hidden = !!image; $('clearImg').hidden = !image; if (image) $('prev').src = image; else $('prev').removeAttribute('src'); }
 function checkDup() {
   const n = norm($('fWord').value); const d = n && S.words.find(w => norm(w.word) === n && w.id !== editing?.id);
   $('dup').hidden = !d; if (d) $('dup').textContent = `Ya tienes «${d.word}» guardada. Puedes guardarla igualmente.`;
@@ -111,7 +113,7 @@ $('edit').addEventListener('paste', e => { const f = [...(e.clipboardData?.files
 $('grid').onclick = e => { if (e.target.id === 'more') { limit += 60; render(); return; } const c = e.target.closest('.card'); const w = c && S.words.find(x => x.id === c.dataset.id); if (w) openView(w); };
 $('form').onsubmit = async e => {
   e.preventDefault();
-  const w = { word: $('fWord').value.trim(), definition: $('fDef').value.trim().replace(/\s+/g, ' '), source: $('fSrc').value.trim(), topics: ($('fTag').value.trim() && addTag($('fTag').value), tags.slice()), updatedAt: Date.now() };
+  const w = { word: $('fWord').value.trim(), definition: $('fDef').value.trim().replace(/\s+/g, ' '), source: $('fSrc').value.trim(), topics: ($('fTag').value.trim() && addTag($('fTag').value), tags.slice()), imgInGame: $('fImgGame').checked, updatedAt: Date.now() };
   if (!w.word || !w.definition) { $('formErr').textContent = 'Escribe la palabra y su definición.'; return; }
   $('save').disabled = true;
   try {
@@ -121,6 +123,7 @@ $('form').onsubmit = async e => {
   $('save').disabled = false;
 };
 
+initImport();
 export function startApp(s, modeText) {
   S.store = s; $('mode').textContent = modeText;
   $('login').hidden = true; $('app').hidden = false; $('addBtn').hidden = false; $('searchBox').hidden = false;
