@@ -1,5 +1,6 @@
 // Configuración de Firebase del proyecto "kahoot---palabras-nuevas" (app web "Palabrario").
-window.FIREBASE_CONFIG = {
+// Pon null para usar la app en "modo prueba" (guarda solo en el dispositivo).
+export const firebaseConfig = {
   apiKey: "AIzaSyA9PTx3r8V_eRCwMmyqGPVBAZjJamgfoHI",
   authDomain: "kahoot---palabras-nuevas.firebaseapp.com",
   projectId: "kahoot---palabras-nuevas",
