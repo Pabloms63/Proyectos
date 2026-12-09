@@ -14,6 +14,10 @@ App Android para guardar las **palabras nuevas que encuentras leyendo novelas** 
   <img src="docs/capturas/08-juego-respuesta.png" width="190" alt="Respuesta del juego">
   <img src="docs/capturas/09-juego-resultado.png" width="190" alt="Resultado de la partida">
 </p>
+<p>
+  <img src="docs/capturas/11-excel.png" width="190" alt="Menú de Excel: importar o exportar">
+  <img src="docs/capturas/10-importar.png" width="190" alt="Vista previa de la importación">
+</p>
 
 <sub>Capturas con palabras e imágenes de ejemplo.</sub>
 
@@ -24,7 +28,7 @@ App Android para guardar las **palabras nuevas que encuentras leyendo novelas** 
 - La imagen es opcional, y cada palabra con foto tiene un interruptor **«Usar esta imagen en el juego»**: para verbos, adjetivos o ideas abstractas la foto se ve en la ficha pero no se pregunta por ella.
 - Fichas con la palabra subrayada; al tocarlas se ven en grande y se pueden editar o borrar (con «Deshacer»).
 - Agrupar por libro o por tema y buscar por palabra, definición, tema o libro.
-- **Importar y exportar Excel** con el icono verde junto a «Jugar»: ver [Excel](#importar-palabras-desde-excel).
+- **Importar y exportar Excel** con el icono verde junto a «Jugar»: ver [Excel](#excel-importar-y-exportar).
 
 **Juego de repaso**
 - Partidas de 10 preguntas de todas las palabras o de un libro o tema.
@@ -34,6 +38,7 @@ App Android para guardar las **palabras nuevas que encuentras leyendo novelas** 
 
 **Cuentas y datos**
 - Correo y contraseña (con «¿Olvidaste la contraseña?»). Cada cuenta solo ve sus palabras.
+- La pantalla de inicio de sesión muestra la versión instalada (p. ej. «Versión 1.1 (2)»).
 - Sincroniza entre dispositivos con Firebase y **funciona sin conexión**.
 - Pensada para miles de palabras: imágenes bajo demanda, sincronización de solo los cambios y lista de 60 en 60.
 
@@ -45,6 +50,8 @@ App Android para guardar las **palabras nuevas que encuentras leyendo novelas** 
 | Android | [Capacitor](https://capacitorjs.com) 9 |
 | Base de datos | Firebase Firestore (plan gratuito Spark) |
 | Inicio de sesión | Firebase Authentication (correo y contraseña) |
+| Excel | [read-excel-file](https://www.npmjs.com/package/read-excel-file) y [write-excel-file](https://www.npmjs.com/package/write-excel-file) |
+| Complementos Android | `@capacitor/app` (versión), `@capacitor/filesystem` y `@capacitor/share` (guardar y compartir el Excel) |
 
 La parte Android es una «carcasa» (un navegador interno a pantalla completa) que carga la app compilada en `www/`.
 
@@ -91,9 +98,11 @@ El APK queda en `android/app/build/outputs/apk/debug/app-debug.apk`.
 
 Para probar en el navegador del ordenador: `npm run dev` y abre la dirección que muestra.
 
-## Importar palabras desde Excel
+## Excel: importar y exportar
 
-<img src="docs/capturas/10-importar.png" width="190" align="right" alt="Vista previa de la importación">
+<img src="docs/capturas/11-excel.png" width="190" align="right" alt="Menú de Excel">
+
+### Importar
 
 Toca el **icono de Excel** (junto a «Jugar») > **Importar desde Excel** y elige un `.xlsx` o `.csv`. Las palabras se guardan en la cuenta con la que has entrado.
 
@@ -108,9 +117,28 @@ Toca el **icono de Excel** (junto a «Jugar») > **Importar desde Excel** y elig
 
 Ejemplo: [`docs/plantilla-palabrario.xlsx`](docs/plantilla-palabrario.xlsx).
 
-**Exportar:** icono de Excel > **Exportar a Excel**. Crea `palabrario-AAAA-MM-DD.xlsx` con Palabra, Definición, Libro, Temas, Aciertos, Fallos y fecha. En el móvil se abre el menú Compartir de Android (Drive, Gmail, WhatsApp, Archivos…). El archivo exportado se puede volver a importar (por ejemplo, en otra cuenta) sin tocarlo.
+### Exportar
+
+Icono de Excel > **Exportar a Excel**. Crea `palabrario-AAAA-MM-DD.xlsx` con Palabra, Definición, Libro, Temas, Aciertos, Fallos y fecha. En el móvil se abre el menú Compartir de Android (Drive, Gmail, WhatsApp, Archivos…). El archivo exportado se puede volver a importar (por ejemplo, en otra cuenta) sin tocarlo.
 
 <br clear="right">
+
+## Publicar una versión nueva
+
+1. **Sube el número de versión** en `android/app/build.gradle` (*build.gradle (Module :app)* en Android Studio), dentro de `defaultConfig`:
+   ```
+   versionCode 3        // número entero, siempre mayor que el anterior
+   versionName "1.2"    // el texto que ve el usuario
+   ```
+   Pulsa *Sync Now*. La versión aparece en la pantalla de inicio de sesión y en *Ajustes > Aplicaciones > Palabrario*.
+2. `npm run android`.
+3. Android Studio > *Build > Generate Signed App Bundle or APK > APK* > llave `.jks` > **release** > *Create*.
+   Sale en `android/app/release/app-release.apk`.
+4. **Compartirlo:** Gmail no deja adjuntar `.apk`. Súbelo a Google Drive y comparte el enlace (*Cualquier persona con el enlace*).
+   Para no cambiar de enlace en cada versión: clic derecho sobre el APK en Drive > *Información del archivo > Gestionar versiones > Subir nueva versión*.
+5. **Instalarlo:** abrir el enlace en el móvil, descargar y abrir el APK (en Xiaomi: app *Archivos > APK* o *Download*). La primera vez Android pide permitir *instalar apps de origen desconocido*. Si dice «App no instalada», desinstalar la versión anterior: las palabras están en Firebase y no se pierden.
+
+> Firma siempre con la **misma llave**: con otra, Android no deja actualizar encima. La llave (`.jks`) y sus contraseñas **nunca** se suben a Git (ya están en `.gitignore`); guarda una copia de seguridad fuera del ordenador.
 
 ## Datos en Firestore
 
